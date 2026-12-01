@@ -12,6 +12,7 @@ interface Props {
 const { title, description = 'Kirchheim Harmonists — Chor in Kirchheim.' } = Astro.props;
 
 const year = new Date().getFullYear();
+const canonicalUrl = `https://kirchheim-harmonists.de${Astro.url.pathname}`;
 ---
 
 <html lang="de">
@@ -19,6 +20,7 @@ const year = new Date().getFullYear();
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="canonical" href={canonicalUrl} />
 		<meta name="generator" content={Astro.generator} />
 
 		<title>{title} · Kirchheim Harmonists</title>
