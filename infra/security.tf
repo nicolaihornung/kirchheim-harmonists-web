@@ -112,12 +112,3 @@ resource "cloudflare_ruleset" "free_managed_waf" {
     }
   }]
 }
-
-# --- DNSSEC ---------------------------------------------------------------
-# This enables Cloudflare zone signing. The DS record shown by this resource
-# must still be published at the Namecheap registrar to activate DNSSEC
-# validation end-to-end.
-resource "cloudflare_zone_dnssec" "this" {
-  zone_id = var.zone_id
-  status  = "active"
-}
