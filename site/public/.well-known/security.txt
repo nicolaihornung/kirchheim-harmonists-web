@@ -1,3 +1,6 @@
 Contact: https://kirchheim-harmonists.de/impressum
-Expires: 2027-01-01T00:00:00.000Z
+Contact: https://github.com/nicolaihornung/kirchheim-harmonists-web/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Canonical: https://kirchheim-harmonists.de/.well-known/security.txt
+Policy: https://github.com/nicolaihornung/kirchheim-harmonists-web/security/policy
 Preferred-Languages: de, en
