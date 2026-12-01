@@ -23,6 +23,32 @@ resource "cloudflare_zone_setting" "min_tls_version" {
   value      = "1.2"
 }
 
+resource "cloudflare_zone_setting" "tls_1_3" {
+  zone_id    = var.zone_id
+  setting_id = "tls_1_3"
+  value      = "on"
+}
+
+resource "cloudflare_zone_setting" "ssl" {
+  zone_id    = var.zone_id
+  setting_id = "ssl"
+  value      = "strict"
+}
+
+resource "cloudflare_zone_setting" "security_header" {
+  zone_id    = var.zone_id
+  setting_id = "security_header"
+  value = {
+    strict_transport_security = {
+      enabled            = true
+      max_age            = 31536000
+      include_subdomains = true
+      preload            = true
+      nosniff            = true
+    }
+  }
+}
+
 # --- Certificate issuance restriction (CAA) -------------------------------
 # Restrict which CAs may issue certificates for this domain to the ones
 # Cloudflare uses for Universal SSL (values verified against Cloudflare's
@@ -61,4 +87,37 @@ resource "cloudflare_dns_record" "caa" {
     tag   = each.value.tag
     value = each.value.value
   }
+}
+
+# --- Cloudflare Free Managed WAF ruleset --------------------------------
+# The Free plan supports this ruleset. It is deployed with Cloudflare's
+# built-in rule actions and logging enabled; it is scoped to the whole zone.
+resource "cloudflare_ruleset" "free_managed_waf" {
+  zone_id     = var.zone_id
+  name        = "Free Managed WAF"
+  kind        = "zone"
+  phase       = "http_request_firewall_managed"
+  description = "Deploy Cloudflare's free managed web application rules"
+
+  rules = [{
+    action      = "execute"
+    enabled     = true
+    description = "Execute Cloudflare Free Managed Ruleset"
+    expression  = "true"
+    action_parameters = {
+      id = "77454fe2d30c4220b5701f6fdfb893ba"
+    }
+    logging = {
+      enabled = true
+    }
+  }]
+}
+
+# --- DNSSEC ---------------------------------------------------------------
+# This enables Cloudflare zone signing. The DS record shown by this resource
+# must still be published at the Namecheap registrar to activate DNSSEC
+# validation end-to-end.
+resource "cloudflare_zone_dnssec" "this" {
+  zone_id = var.zone_id
+  status  = "active"
 }
