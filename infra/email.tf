@@ -10,8 +10,8 @@
 #      Terraform: the account-scoped "Email Routing Addresses" permission isn't
 #      available in the current custom-token editor, and verification (clicking
 #      the confirmation link) was always a human-in-the-loop step regardless.
-#      The Worker learns the recipients from its FORWARD_TO secret (wrangler),
-#      so Terraform doesn't need them either.
+#      The Worker learns the recipients from its FORWARD_TO secret, populated by the
+#      GitHub Actions deploy workflow, so Terraform doesn't need them either.
 
 # Turns on Email Routing for the zone. `enabled` is computed by the provider —
 # do not set it here.
@@ -25,7 +25,8 @@ resource "cloudflare_email_routing_dns" "this" {
 }
 
 # Routes info@ to the fan-out Worker, which forwards to the recipients above
-# (recipients are passed to the Worker via the FORWARD_TO secret, not Terraform).
+# (recipients are passed to the Worker via the FORWARD_TO secret from GitHub Actions,
+# not Terraform).
 resource "cloudflare_email_routing_rule" "info_fanout" {
   zone_id = var.zone_id
   name    = "info@ fan-out"
