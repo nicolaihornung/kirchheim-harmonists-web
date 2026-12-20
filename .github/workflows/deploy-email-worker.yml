@@ -43,3 +43,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: workers/email-router
           command: deploy
+          secrets: |
+            FORWARD_TO
+        env:
+          FORWARD_TO: ${{ secrets.FORWARD_TO }}

@@ -12,9 +12,13 @@ binding is needed for forwarding to already-verified destination addresses.
 ## Configuring recipients
 Recipient addresses are **not** in code or git (this is a public repo):
 
-- **Production:** `wrangler secret put FORWARD_TO` (comma-separated list), from this
-  directory. Each address must already be a verified destination address in Cloudflare
-  Email Routing (see `infra/email.tf`).
+- **Production:** add a repository Actions secret named `FORWARD_TO` under
+  **Settings → Secrets and variables → Actions**. Set its value to the comma-separated
+  recipient list. The deploy workflow publishes it to Cloudflare as the Worker's
+  `FORWARD_TO` secret. After adding or changing it, run the **Deploy email router**
+  workflow with `workflow_dispatch` so Cloudflare receives the new value. Each address
+  must already be a verified destination address in Cloudflare Email Routing (see
+  `infra/email.tf`).
 - **Local dev:** copy `.dev.vars.example` to `.dev.vars` (git-ignored) and edit it.
 
 ## Deploy
