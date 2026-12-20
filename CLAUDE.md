@@ -13,6 +13,23 @@ steps over cleverness, and teach as you go (see "How I want to work" below).
 - `workers/email-router/` — tiny Email Worker that fans `info@` out to several inboxes
   (added when we build email routing).
 
+## Branching and pull requests
+- `main` is the protected integration branch. Do not commit directly to `main`; make
+  changes on a task branch and submit them through a pull request targeting `main`.
+- Before editing, check the working tree and current branch, then inspect whether that
+  branch has an associated pull request and whether it is still open. Fetch the latest
+  `origin` before starting a new task branch from `origin/main`.
+- Use a short, descriptive, lowercase kebab-case branch name (for example,
+  `fix-deployment-and-dnssec` or `add-winter-concerts`). A branch whose pull request
+  was merged or closed is not a continuation branch: start a fresh branch from the
+  latest `origin/main` and carry over only the needed commits. If it is unclear which
+  commits belong to the task, ask before moving them.
+- Keep the CI workflow running for every pull request to `main`. It is documented as
+  a required branch-protection check and intentionally has no path filter; do not
+  weaken or skip it to make a pull request pass. Check the live GitHub rules and PR
+  checks when exact required check names or review requirements matter; do not infer
+  those details from a past pull request.
+
 ## Ground rules
 1. **Plan before editing.** For any non-trivial change, produce a short written plan
    and wait for approval before writing code.
